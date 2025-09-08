@@ -1,6 +1,7 @@
 package com.example.contactlist
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -10,7 +11,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 data class Person(val name: String, val age: Int)
 
-const val TAG = "MainActivity"
+const val TAG0 = "AppActivity"
 
 class MainActivity : AppCompatActivity() {
 
@@ -27,12 +28,18 @@ class MainActivity : AppCompatActivity() {
         val rvContactList = findViewById<RecyclerView>(R.id.rvContactList)
 
         val contacts = createContacts()
+
         rvContactList.adapter = ContactsAdapter(this, contacts)
+        Log.i(TAG0, "ContactsAdapter called")
+
         rvContactList.layoutManager = LinearLayoutManager(this)
+        Log.i(TAG0, "LinearLayoutManager called")
 
     }
 
     fun createContacts() : List<Person> {
+        Log.i(TAG0, "createContacts called")
+
         val contacts = mutableListOf<Person>()
         for (i in 1..100) {
             contacts.add(Person("Person $i", i))
